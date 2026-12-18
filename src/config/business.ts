@@ -1,3 +1,8 @@
+import logoSm from '../assets/marca/logo-em-recharge-sm.webp';
+import logoMd from '../assets/marca/logo-em-recharge.webp';
+import logoCircle from '../assets/marca/logo-circulo-512.webp';
+import { brandText } from './text';
+
 /**
  * CONFIGURACIÓN DEL NEGOCIO — separada de los datos del menú.
  *
@@ -6,8 +11,19 @@
  */
 export interface BusinessConfig {
   name: string;
-  /** Logo real. Mientras sea null se usa la composición tipográfica `wordmark`. */
-  logo: { src: string; alt: string; width: number; height: number } | null;
+  /**
+   * Logo real. Mientras sea null se usa la composición tipográfica `wordmark`.
+   * `src`/`srcSet`: versión horizontal (cabecera). `badge`: versión circular (pie de página).
+   * Los archivos están en src/assets/marca; el favicon y la imagen para compartir, en /public.
+   */
+  logo: {
+    src: string;
+    srcSet?: string;
+    alt: string;
+    width: number;
+    height: number;
+    badge?: { src: string; width: number; height: number };
+  } | null;
   wordmark: { strong: string; rest: string };
   tagline: string;
   intro: string;
@@ -26,11 +42,19 @@ export interface BusinessConfig {
 }
 
 export const business: BusinessConfig = {
-  name: 'EM Recharge',
-  logo: null,
+  name: brandText.name,
+  // Recortado de la foto de perfil del negocio (resolución limitada: no mostrar a más de ~300 px de ancho).
+  logo: {
+    src: logoSm,
+    srcSet: `${logoSm} 310w, ${logoMd} 621w`,
+    alt: 'EM Recharge',
+    width: 310,
+    height: 182,
+    badge: { src: logoCircle, width: 512, height: 512 },
+  },
   wordmark: { strong: 'EM', rest: 'RECHARGE' },
-  tagline: 'Recarga tu día.',
-  intro: 'Sándwiches, ensaladas y bebidas para disfrutar a tu ritmo.',
+  tagline: brandText.tagline,
+  intro: brandText.intro,
   whatsapp: (import.meta.env?.VITE_WHATSAPP as string | undefined) ?? '',
   address: '',
   mapsUrl: '',

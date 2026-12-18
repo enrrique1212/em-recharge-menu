@@ -144,7 +144,7 @@ function SectionBody({ category: c, onOpen }: { category: Category; onOpen: Open
                 <span>3</span> Listo: el total se calcula solo
               </li>
             </ol>
-            <motion.button type="button" className="btn btn-lime teaser-cta" onClick={() => onOpen(p, c)} {...press}>
+            <motion.button type="button" className="btn btn-aqua teaser-cta" onClick={() => onOpen(p, c)} {...press}>
               <IconLeaf size={20} /> Arma tu ensalada
             </motion.button>
           </div>

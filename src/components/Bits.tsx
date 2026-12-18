@@ -7,8 +7,24 @@ import { IconMinus, IconPlus } from './icons';
 /** Marca: logo real si existe en la config; si no, composición tipográfica. */
 export function Wordmark({ size = 'md', onDark = false }: { size?: 'md' | 'lg'; onDark?: boolean }) {
   if (business.logo) {
-    const { src, alt, width, height } = business.logo;
-    return <img className={`logo logo-${size}`} src={src} alt={alt} width={width} height={height} />;
+    const { src, srcSet, alt, width, height, badge } = business.logo;
+    if (size === 'lg' && badge) {
+      return (
+        <img className="logo logo-lg" src={badge.src} alt={alt} width={badge.width} height={badge.height} loading="lazy" decoding="async" />
+      );
+    }
+    return (
+      <img
+        className={`logo logo-${size}`}
+        src={src}
+        srcSet={srcSet}
+        sizes="80px"
+        alt={alt}
+        width={width}
+        height={height}
+        decoding="async"
+      />
+    );
   }
   return (
     <span className={`wordmark wordmark-${size}${onDark ? ' on-dark' : ''}`} aria-label={business.name}>

@@ -2,7 +2,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { menu } from './src/data/menu.ts';
-import { business } from './src/config/business.ts';
+import { brandText as business } from './src/config/text.ts';
 import { displayPriceText } from './src/lib/pricing.ts';
 
 const esc = (s: string) =>
@@ -16,6 +16,7 @@ function staticMenuFallback(): Plugin {
   return {
     name: 'em-static-menu',
     transformIndexHtml(html) {
+      if (!html.includes('<!--static-menu-->')) return html;
       const body = menu
         .map((c) => {
           const items = c.products
@@ -40,6 +41,14 @@ function staticMenuFallback(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), staticMenuFallback()],
-  build: { target: 'es2020' },
+  build: {
+    target: 'es2020',
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        demo: 'demo-pedido/index.html',
+      },
+    },
+  },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

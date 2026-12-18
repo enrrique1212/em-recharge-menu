@@ -105,7 +105,7 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
         </motion.p>
         <motion.button
           type="button"
-          className="btn btn-lime hero-cta"
+          className="btn btn-aqua hero-cta"
           onClick={onExplore}
           whileTap={{ scale: 0.96 }}
           {...stagger(words.length + 2)}

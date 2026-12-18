@@ -238,9 +238,9 @@ function Bowl({ colors, ids }: { colors: string[]; ids: string[] }) {
           })}
         </AnimatePresence>
       </g>
-      <path d="M28 70h164c0 40-36 66-82 66S28 110 28 70z" fill="none" stroke="#0A7C3E" strokeWidth="5" />
-      <path d="M22 70h176" stroke="#0A7C3E" strokeWidth="6" strokeLinecap="round" />
-      <path className="bowl-leaf" d="M160 40c10-14 26-18 36-16-4 12-16 22-36 16z" fill="#C6F432" />
+      <path d="M28 70h164c0 40-36 66-82 66S28 110 28 70z" fill="none" stroke="#0B7468" strokeWidth="5" />
+      <path d="M22 70h176" stroke="#0B7468" strokeWidth="6" strokeLinecap="round" />
+      <path className="bowl-leaf" d="M160 40c10-14 26-18 36-16-4 12-16 22-36 16z" fill="#3DBFB8" />
     </svg>
   );
 }

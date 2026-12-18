@@ -41,3 +41,16 @@ test('capturas', async ({ page }, info) => {
   await page.waitForTimeout(500);
   await page.screenshot({ path: `capturas/${p}-07-busqueda-vacia.png` });
 });
+
+test('capturas demo', async ({ page }, info) => {
+  const p = info.project.name;
+  await page.goto('/demo-pedido/');
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `capturas/${p}-10-demo-inicio.png` });
+  await page.locator('.phone').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2300);
+  await page.screenshot({ path: `capturas/${p}-11-demo-mensaje.png` });
+  await page.waitForTimeout(2200);
+  await page.locator('.phone').screenshot({ path: `capturas/${p}-12-demo-telefono.png` });
+  await page.screenshot({ path: `capturas/${p}-13-demo-chat.png`, fullPage: true });
+});

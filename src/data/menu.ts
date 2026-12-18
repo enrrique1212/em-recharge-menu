@@ -205,7 +205,7 @@ export const menu: Category[] = [
         price: null,
         note: '680 cal según la carta',
         ingredients: ['Leche entera', 'Crema de maní', 'Hojuelas de avena', 'Banana', 'Proteína'],
-        accent: '#C6F432',
+        accent: '#3DBFB8',
       },
       {
         id: 'batida-pierde-grasa',
